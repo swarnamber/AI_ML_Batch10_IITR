@@ -1,0 +1,13 @@
+{
+  "phase": 6,
+  "step": 3,
+  "selection_data": "validation only",
+  "test_used_for_selection": false,
+  "candidates": [
+    "CatBoost_none",
+    "CatBoost_Balanced",
+    "CatBoost_SqrtBalanced",
+    "LightGBM_none",
+    "LightGBM_balanced"
+  ]
+}

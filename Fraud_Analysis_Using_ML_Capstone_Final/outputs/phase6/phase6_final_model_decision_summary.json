@@ -1,0 +1,46 @@
+{
+  "phase": 6,
+  "final_decision": {
+    "fraud_primary": "CatBoost",
+    "fraud_backup": "Tuned LightGBM leaves15_lr02",
+    "customer_clustering_primary": "BIRCH",
+    "customer_clustering_backup": "Diagonal GMM",
+    "calibration": "Experimental Platt calibration for CatBoost; no calibrated-score threshold",
+    "deployment": "Out of scope"
+  },
+  "reasoning": [
+    "Latest three-fold expanding-window validation gives CatBoost mean PR-AUC 0.368243 and tuned LightGBM 0.367636 (absolute difference 0.000607, about 0.061 percentage points). The difference is very small relative to fold-to-fold variability. No decisive winner is established.",
+    "CatBoost has higher mean temporal ROC-AUC (0.751643 vs 0.746461) and remains the established primary model selected by the Phase 4 validation protocol.",
+    "Tuned LightGBM (leaves15_lr02) remains the close backup and is the strongest alternative candidate.",
+    "Tuned HistGradientBoosting and XGBoost have lower mean temporal PR-AUC than CatBoost and tuned LightGBM.",
+    "All compared models decline across later chronological validation windows; the final 15% test period was not used for model selection."
+  ],
+  "threshold_decision": "Retain original CatBoost threshold 0.5334158441 as reference. F1/F2 alternatives remain research operating points; no business-approved threshold.",
+  "test_used_for_model_selection": false,
+  "latest_temporal_validation": {
+    "CatBoost_primary": {
+      "mean_pr_auc": 0.3682425973094137,
+      "std_pr_auc": 0.08011420996728101,
+      "min_pr_auc": 0.2778130370768311,
+      "mean_roc_auc": 0.751642632889879
+    },
+    "LightGBM_tuned": {
+      "mean_pr_auc": 0.3676356749887353,
+      "std_pr_auc": 0.079250482093275,
+      "min_pr_auc": 0.2781465331451842,
+      "mean_roc_auc": 0.746460561771531
+    },
+    "HistGradientBoosting_tuned": {
+      "mean_pr_auc": 0.362238991952433,
+      "std_pr_auc": 0.0810095704401482,
+      "min_pr_auc": 0.2714641385038683,
+      "mean_roc_auc": 0.7362827808454622
+    },
+    "XGBoost_tuned": {
+      "mean_pr_auc": 0.35562455719111585,
+      "std_pr_auc": 0.07273073990571365,
+      "min_pr_auc": 0.2723767453351308,
+      "mean_roc_auc": 0.7441747829515538
+    }
+  }
+}

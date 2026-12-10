@@ -1,0 +1,6 @@
+category,records,fraud_records,predicted_fraud,false_positives,false_negatives,fraud_prevalence
+apparels,4500,121,80,55,96,0.02688888888888889
+cosmetics,4473,139,65,50,124,0.031075340934495863
+electronics,4731,225,334,258,149,0.04755865567533291
+health_care,4439,137,85,64,116,0.030862806938499663
+home_essentials,4524,110,75,66,101,0.02431476569407604

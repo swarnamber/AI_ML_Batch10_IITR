@@ -1,0 +1,2 @@
+threshold,records,fraud_records,fraud_prevalence,precision,recall,f1,roc_auc,pr_auc_average_precision,brier_score,log_loss,true_negative,false_positive,false_negative,true_positive,predicted_fraud
+0.5334158440954837,22667,732,0.03229364274054793,0.22848200312989045,0.1994535519125683,0.21298322392414296,0.6716720788320185,0.12548577155275167,0.11929038932566145,0.420071243826578,21442,493,586,146,639

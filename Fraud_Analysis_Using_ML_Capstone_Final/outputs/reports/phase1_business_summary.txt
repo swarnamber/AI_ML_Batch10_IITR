@@ -1,0 +1,8 @@
+records: 151112
+columns: 12
+fraud_records: 14151
+regular_records: 136961
+fraud_percentage: 9.36
+regular_percentage: 90.64
+exact_duplicate_rows: 0
+unique_customer_ids: 151112

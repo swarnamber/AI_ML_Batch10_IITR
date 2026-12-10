@@ -1,0 +1,14 @@
+feature,feature_group,included_in_initial_model,reason
+purchase_value,numeric,True,Transaction amount
+account_age_hours,numeric,True,Elapsed time between signup and purchase
+device_prior_transaction_count,numeric,True,Number of same-device records at strictly earlier timestamps
+ip_prior_transaction_count,numeric,True,Number of same-IP records at strictly earlier timestamps
+purchase_hour_sin,numeric,True,Cyclical purchase-time representation
+purchase_hour_cos,numeric,True,Cyclical purchase-time representation
+purchase_day_sin,numeric,True,Cyclical purchase-time representation
+purchase_day_cos,numeric,True,Cyclical purchase-time representation
+purchase_month_sin,numeric,True,Cyclical purchase-time representation
+purchase_month_cos,numeric,True,Cyclical purchase-time representation
+source,categorical,True,Categorical transaction attribute encoded with one-hot encoding
+browser,categorical,True,Categorical transaction attribute encoded with one-hot encoding
+category,categorical,True,Categorical transaction attribute encoded with one-hot encoding

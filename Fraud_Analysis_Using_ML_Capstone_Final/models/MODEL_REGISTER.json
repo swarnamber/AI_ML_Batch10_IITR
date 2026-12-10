@@ -1,0 +1,84 @@
+{
+  "scope": "Phases 1\u20136 research optimisation; deployment, hosting, production payment integration and live monitoring intentionally excluded",
+  "fraud_classification": {
+    "primary_model": "CatBoost",
+    "primary_artifact": "models/selected_fraud_model.joblib",
+    "primary_threshold": 0.5334158440954837,
+    "primary_threshold_policy": "original Phase 4 validation F1-max threshold retained as reference; not production-approved",
+    "selection_metric": "validation average precision (PR-AUC), assessed with expanding-window temporal validation",
+    "backup_model": "Tuned LightGBM (leaves15_lr02)",
+    "backup_artifact": "models/backup_fraud_classifier_lightgbm.joblib",
+    "backup_validation_f1_threshold": 0.5757455983557618,
+    "backup_test_metrics_descriptive_at_validation_f1_threshold": {
+      "precision": 0.228758,
+      "recall": 0.191257,
+      "f1": 0.208333,
+      "roc_auc": 0.673829,
+      "pr_auc": 0.123579
+    },
+    "multi_window_temporal_validation": {
+      "folds": 3,
+      "final_15_percent_test_period_used": false,
+      "mean_validation_pr_auc": {
+        "CatBoost_primary": 0.368243,
+        "LightGBM_tuned": 0.367636,
+        "HistGradientBoosting_tuned": 0.362239,
+        "XGBoost_tuned": 0.355625
+      },
+      "mean_validation_roc_auc": {
+        "CatBoost_primary": 0.751643,
+        "LightGBM_tuned": 0.746461,
+        "HistGradientBoosting_tuned": 0.736283,
+        "XGBoost_tuned": 0.744175
+      },
+      "decision": "CatBoost remains primary; tuned LightGBM remains backup. Latest three-fold mean PR-AUC is 0.368243 vs 0.367636 (difference 0.000607); CatBoost has higher mean ROC-AUC. The difference is not decisive."
+    },
+    "phase6_alternative_thresholds": {
+      "validation_f1_max": 0.5611652946652802,
+      "validation_f2_max": 0.3512902028931291,
+      "note": "Research policies only; threshold approval requires business cost and investigation-capacity inputs."
+    },
+    "experimental_candidates": {
+      "XGBoost": "models/experiments/phase6/xgboost_tuned_candidate_depth6_slow.joblib",
+      "HistGradientBoosting": "models/experiments/phase6/histgb_tuned_candidate_leaves15_slow.joblib",
+      "CatBoost_without_account_age": "models/experiments/phase6/catboost_ablation_fixed13.joblib"
+    },
+    "calibration": {
+      "method": "Platt sigmoid calibration",
+      "artifact": "models/experiments/phase6/catboost_platt_calibrator_experimental.joblib",
+      "test_brier_raw": 0.11929,
+      "test_brier_calibrated": 0.029701,
+      "test_log_loss_raw": 0.420071,
+      "test_log_loss_calibrated": 0.129634,
+      "test_pr_auc_raw": 0.125486,
+      "test_pr_auc_calibrated": 0.125486,
+      "status": "experimental; no classification threshold selected for calibrated scores"
+    },
+    "test_metrics_primary_raw_score_at_original_threshold_descriptive": {
+      "precision": 0.2284820031,
+      "recall": 0.1994535519,
+      "f1": 0.2129832239,
+      "roc_auc": 0.6716720788,
+      "pr_auc": 0.1254857716,
+      "brier_score": 0.1192903893
+    }
+  },
+  "customer_clustering": {
+    "primary_model": "BIRCH",
+    "primary_artifact": "models/selected_customer_segmentation_model.joblib",
+    "backup_model": "Diagonal Gaussian Mixture Model",
+    "backup_artifact": "models/backup_customer_clustering_gmm_diagonal.joblib",
+    "full_population_rows": 151112,
+    "target_used_for_fit": false,
+    "phase6_decision": "unchanged"
+  },
+  "limitations": [
+    "Training fraud prevalence is 11.892%, validation 3.706%, and test 3.229%.",
+    "Account-age train-to-test PSI is approximately 4.3718.",
+    "Account age and prior device/IP features show temporal sensitivity.",
+    "All compared classifiers decline in PR-AUC across expanding chronological validation windows.",
+    "Platt calibration improves probability reliability on the available test window but does not improve ranking metrics or establish future calibration stability.",
+    "One chronological test window does not establish production generalisation.",
+    "The final decision threshold requires business cost and alert-capacity approval."
+  ]
+}

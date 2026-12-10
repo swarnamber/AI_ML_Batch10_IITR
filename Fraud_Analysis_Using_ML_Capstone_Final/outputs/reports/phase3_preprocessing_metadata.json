@@ -1,0 +1,48 @@
+{
+    "phase": 3,
+    "target": "class",
+    "model_features": [
+        "purchase_value",
+        "account_age_hours",
+        "device_prior_transaction_count",
+        "ip_prior_transaction_count",
+        "purchase_hour_sin",
+        "purchase_hour_cos",
+        "purchase_day_sin",
+        "purchase_day_cos",
+        "purchase_month_sin",
+        "purchase_month_cos",
+        "source",
+        "browser",
+        "category"
+    ],
+    "numeric_features": [
+        "purchase_value",
+        "account_age_hours",
+        "device_prior_transaction_count",
+        "ip_prior_transaction_count",
+        "purchase_hour_sin",
+        "purchase_hour_cos",
+        "purchase_day_sin",
+        "purchase_day_cos",
+        "purchase_month_sin",
+        "purchase_month_cos"
+    ],
+    "categorical_features": [
+        "source",
+        "browser",
+        "category"
+    ],
+    "split_method": "chronological 70% / 15% / 15%",
+    "preprocessor_fit_scope": "training data only for fraud classification",
+    "segmentation_preprocessor_fit_scope": "full unlabeled customer snapshot for exploratory clustering preparation",
+    "excluded_fields": [
+        "user_id",
+        "device_id",
+        "ip_address",
+        "sex",
+        "dob",
+        "class as input"
+    ],
+    "historical_count_rule": "strictly earlier purchase timestamps; equal timestamps are not prior"
+}

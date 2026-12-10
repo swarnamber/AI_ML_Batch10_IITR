@@ -1,0 +1,4 @@
+source,transaction_count,fraud_count,fraud_rate,fraud_rate_percent
+Direct,30616,3226,0.10536974131173243,10.54
+Ads,59881,5513,0.09206593076267931,9.21
+SEO,60615,5412,0.08928483048750309,8.93

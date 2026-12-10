@@ -1,0 +1,42 @@
+{
+  "project": "Fraud Analysis Using ML Algorithms",
+  "release": "1.2-github-research-release",
+  "scope": "Phases 1-6 research and model development",
+  "deployment": "intentionally deferred",
+  "source_dataset": "data/raw/Purchase_Fraud_Data.csv",
+  "primary_fraud_classifier": "CatBoost",
+  "backup_fraud_classifier": "Tuned LightGBM (leaves15_lr02)",
+  "primary_clustering_model": "BIRCH",
+  "backup_clustering_model": "Diagonal Gaussian Mixture Model",
+  "main_report": "docs/Final_Capstone_Research_and_Model_Decision.md",
+  "documentation_index": "docs/PROJECT_DOCUMENTATION_INDEX.md",
+  "release_status_and_deliverable_crosswalk": "docs/FINAL_RELEASE_STATUS_AND_DELIVERABLE_CROSSWALK.md",
+  "qa_checklist": "docs/FINAL_QA_CHECKLIST.md",
+  "notebooks": [
+    "notebooks/Final_Fraud_Analysis_Capstone.ipynb",
+    "notebooks/Final_Fraud_Analysis_Capstone_Exported.html",
+    "notebooks/Phase_6_Model_Optimisation.ipynb",
+    "notebooks/Phase_6_Model_Optimisation_exported.html"
+  ],
+  "pending_submission_assets": [
+    "Interactive Tableau/Power BI dashboard only if explicitly required by the institution",
+    "Final local verification in the project owner\u2019s MacBook Conda environment"
+  ],
+  "qa_notes": [
+    "The repository was cleaned for GitHub: machine-specific virtual environments, macOS metadata, cache files, duplicate backup outputs and generated intermediate datasets are excluded from the source release.",
+    "Latest Phase 6 Step 7 fold-level results are the source of truth for the final temporal model comparison; decision documents and model register are aligned to those values.",
+    "The selected models remain CatBoost (fraud classification) and BIRCH (customer clustering); backups remain tuned LightGBM and diagonal GMM.",
+    "The project owner's Conda environment is not fully captured as an environment.yml in this archive. Run the local verification steps and export the exact working Conda environment before submission if required.",
+    "The included HTML notebook exports are snapshots; regenerate them after local notebook execution if the evaluator expects fresh execution output.",
+    "Deployment, hosting, production payment integration and live monitoring are intentionally out of scope."
+  ],
+  "qa_report": "docs/QA_REVIEW_AND_REPAIRS.md",
+  "environment_specification": "environment.yml",
+  "deliverables": [
+    "deliverables/Consolidated_Solution_Description.pdf",
+    "deliverables/Expanded_Phase_by_Phase_Technical_Documentation.pdf",
+    "deliverables/Expanded_Phase_by_Phase_Technical_Documentation.docx",
+    "deliverables/Capstone_Technical_Stakeholder_Presentation.pptx",
+    "deliverables/Capstone_Technical_Stakeholder_Presentation.pdf"
+  ]
+}

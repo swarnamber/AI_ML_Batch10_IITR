@@ -1,0 +1,13 @@
+column,data_type,non_missing_count,missing_count,unique_values,missing_percentage
+user_id,int64,151112,0,151112,0.0
+signup_time,object,151112,0,151112,0.0
+purchase_time,object,151112,0,150663,0.0
+purchase_value,int64,151112,0,77387,0.0
+device_id,object,151112,0,137956,0.0
+source,object,151112,0,3,0.0
+browser,object,151112,0,5,0.0
+sex,object,146185,4927,2,3.26
+ip_address,float64,151112,0,143512,0.0
+class,int64,151112,0,2,0.0
+category,object,151112,0,5,0.0
+dob,object,146188,4924,13745,3.26

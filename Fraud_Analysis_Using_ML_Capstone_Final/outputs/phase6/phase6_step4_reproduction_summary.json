@@ -1,0 +1,8 @@
+{
+  "phase": 6,
+  "step": 4,
+  "selected_candidate": "leaves15_lr02",
+  "selection_metric": "validation average precision",
+  "test_used_for_candidate_selection": false,
+  "official_backup_replaced": false
+}

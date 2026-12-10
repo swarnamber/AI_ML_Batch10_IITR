@@ -1,0 +1,2 @@
+model,threshold,precision,recall,f1,roc_auc,pr_auc_average_precision,true_negative,false_positive,false_negative,true_positive
+catboost,0.5334158440954837,0.22848200312989045,0.1994535519125683,0.21298322392414296,0.6716720788320185,0.12548577155275167,21442,493,586,146

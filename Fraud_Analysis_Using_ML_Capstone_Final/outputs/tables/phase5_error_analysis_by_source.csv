@@ -1,0 +1,4 @@
+source,records,fraud_records,predicted_fraud,false_positives,false_negatives,fraud_prevalence
+Ads,8933,274,158,130,246,0.030672786297996194
+Direct,4571,176,289,209,96,0.03850360971341063
+SEO,9163,282,192,154,244,0.030775946742333297

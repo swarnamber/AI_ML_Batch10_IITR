@@ -1,0 +1,72 @@
+{
+  "phase": 6,
+  "step": 7,
+  "method": "three expanding-window chronological validation folds",
+  "folds": [
+    {
+      "fold": "fold_1",
+      "train_end_index": 75556,
+      "validation_end_index": 90667
+    },
+    {
+      "fold": "fold_2",
+      "train_end_index": 90667,
+      "validation_end_index": 105778
+    },
+    {
+      "fold": "fold_3",
+      "train_end_index": 105778,
+      "validation_end_index": 128445
+    }
+  ],
+  "final_15_percent_test_period_used": false,
+  "preprocessor_fit_scope": "fit independently on each fold training subset only",
+  "model_selection_metric": "mean validation average precision across folds",
+  "model_results": [
+    {
+      "model": "CatBoost_primary",
+      "mean_pr_auc": 0.3682425973094137,
+      "std_pr_auc": 0.08011420996728097,
+      "min_pr_auc": 0.27781303707683114,
+      "max_pr_auc": 0.4303439879733509,
+      "mean_pr_auc_lift": 8.492084696660214,
+      "mean_roc_auc": 0.751642632889879,
+      "mean_f1": 0.41835232898018293,
+      "mean_f2": 0.41935059755492227
+    },
+    {
+      "model": "LightGBM_tuned",
+      "mean_pr_auc": 0.3676356749887353,
+      "std_pr_auc": 0.07925048209327501,
+      "min_pr_auc": 0.2781465331451842,
+      "max_pr_auc": 0.42894554189624867,
+      "mean_pr_auc_lift": 8.479416187890187,
+      "mean_roc_auc": 0.746460561771531,
+      "mean_f1": 0.41260547787530694,
+      "mean_f2": 0.4192567827684614
+    },
+    {
+      "model": "HistGradientBoosting_tuned",
+      "mean_pr_auc": 0.362238991952433,
+      "std_pr_auc": 0.08100957044014823,
+      "min_pr_auc": 0.2714641385038683,
+      "max_pr_auc": 0.42718389778167765,
+      "mean_pr_auc_lift": 8.351031349476768,
+      "mean_roc_auc": 0.7362827808454622,
+      "mean_f1": 0.4140892047776063,
+      "mean_f2": 0.4194358704249863
+    },
+    {
+      "model": "XGBoost_tuned",
+      "mean_pr_auc": 0.35562455719111585,
+      "std_pr_auc": 0.07273073990571369,
+      "min_pr_auc": 0.2723767453351308,
+      "max_pr_auc": 0.4068459572256683,
+      "mean_pr_auc_lift": 8.206921174161126,
+      "mean_roc_auc": 0.7441747829515538,
+      "mean_f1": 0.40469577571683457,
+      "mean_f2": 0.41804199240414225
+    }
+  ],
+  "note": "These are temporal validation results, not final test results."
+}

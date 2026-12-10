@@ -1,0 +1,35 @@
+{
+  "phase": 6,
+  "step": 2,
+  "model": "CatBoost incumbent; frozen estimator",
+  "model_refit": false,
+  "selection_data": "validation only",
+  "test_usage": "descriptive evaluation only; not used to select thresholds",
+  "threshold_policies": {
+    "existing_phase4_f1_threshold": {
+      "threshold": 0.5334158440954837,
+      "rule": "existing Phase 4 threshold"
+    },
+    "validation_f1_max": {
+      "threshold": 0.5611652946652802,
+      "rule": "maximize validation F1"
+    },
+    "validation_f2_max": {
+      "threshold": 0.3512902028931291,
+      "rule": "maximize validation F2; recall-weighted"
+    },
+    "validation_precision_floor_40pct": {
+      "threshold": 0.5603445352024132,
+      "rule": "maximize validation recall subject to precision >= 0.40"
+    },
+    "validation_recall_floor_50pct": {
+      "threshold": 0.3395291950570233,
+      "rule": "maximize validation precision subject to recall >= 0.50"
+    }
+  },
+  "ranking_metrics": {
+    "test_pr_auc": 0.12548577155275167,
+    "test_roc_auc": 0.6716720788320185,
+    "note": "threshold changes do not change ranking metrics"
+  }
+}

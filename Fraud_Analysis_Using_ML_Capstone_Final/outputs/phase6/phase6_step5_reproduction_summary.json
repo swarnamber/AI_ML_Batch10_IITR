@@ -1,0 +1,8 @@
+{
+  "phase": 6,
+  "step": 5,
+  "selected_candidate": "depth5_slow",
+  "selection_metric": "validation average precision",
+  "test_used_for_candidate_selection": false,
+  "official_model_register_changed": false
+}

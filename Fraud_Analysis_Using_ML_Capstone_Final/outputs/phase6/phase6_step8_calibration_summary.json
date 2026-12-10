@@ -1,0 +1,32 @@
+{
+  "phase": 6,
+  "step": 8,
+  "base_model": "CatBoost primary",
+  "calibration_selection": "calibrator types compared on later 30% of validation after fitting on earlier 70%",
+  "selected_calibration_method": "Platt sigmoid calibration",
+  "refit_scope": "full validation predictions after method selection",
+  "test_usage": "final descriptive calibration evaluation only",
+  "test_used_to_select_calibrator": false,
+  "raw_test_brier": 0.11929038932566145,
+  "platt_test_brier": 0.029700958947288934,
+  "raw_test_log_loss": 0.420071243826578,
+  "platt_test_log_loss": 0.12963429856307374,
+  "test_prevalence": 0.03229364274054793,
+  "platt_test_mean_probability": 0.03320016863548523,
+  "test_pr_auc_raw": 0.12548577155275167,
+  "test_pr_auc_platt": 0.12548577155275167,
+  "test_roc_auc_raw": 0.6716720788320185,
+  "test_roc_auc_platt": 0.6716720788320185,
+  "test_ece_raw": 0.2985253514636153,
+  "test_ece_platt": 0.004183883333313312,
+  "platt_coefficients": [
+    [
+      2.149670359172896
+    ]
+  ],
+  "platt_intercept": [
+    -2.044450341735315
+  ],
+  "original_model_artifact_overwritten": false,
+  "threshold_reselected_after_calibration": false
+}

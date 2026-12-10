@@ -1,0 +1,14 @@
+{
+  "phase": 6,
+  "step": 2,
+  "model_refit": false,
+  "selection_data": "validation only",
+  "test_used_for_threshold_selection": false,
+  "thresholds": {
+    "existing_phase4_f1": 0.5334158440954837,
+    "validation_f1_max": 0.5611652946652802,
+    "validation_f2_max": 0.3512902028931291,
+    "precision_at_least_40pct": 0.5603445352024132,
+    "recall_at_least_50pct": 0.3395291950570233
+  }
+}

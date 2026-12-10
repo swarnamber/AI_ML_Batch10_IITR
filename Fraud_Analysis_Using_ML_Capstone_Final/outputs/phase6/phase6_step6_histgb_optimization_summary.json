@@ -1,0 +1,15 @@
+{
+  "phase": 6,
+  "step": 6,
+  "objective": "HistGradientBoosting hyperparameter tuning",
+  "search_method": "11 deterministic configurations",
+  "class_weight": "balanced",
+  "candidate_selection": "validation PR-AUC",
+  "candidate_internal_early_stopping": false,
+  "reason_internal_early_stopping_disabled": "use the fixed chronological validation period rather than a random internal training holdout for candidate comparison",
+  "selected_candidate": "leaves15_slow",
+  "selected_iterations": 300,
+  "baseline_original_internal_early_stopping": true,
+  "test_usage": "selected validation winner and reproduced Phase 4 baseline only; descriptive",
+  "official_model_register_changed": false
+}

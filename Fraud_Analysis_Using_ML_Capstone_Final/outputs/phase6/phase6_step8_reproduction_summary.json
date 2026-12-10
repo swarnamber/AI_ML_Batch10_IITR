@@ -1,0 +1,9 @@
+{
+  "phase": 6,
+  "step": 8,
+  "calibration_holdout": "last 30% of chronological validation",
+  "calibration_method_selected": "platt",
+  "test_used_to_select_calibrator": false,
+  "test_used_only_for_final_descriptive_evaluation": true,
+  "base_model_artifact_overwritten": false
+}

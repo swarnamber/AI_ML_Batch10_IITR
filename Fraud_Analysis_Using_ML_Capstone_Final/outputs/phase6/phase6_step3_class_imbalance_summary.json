@@ -1,0 +1,31 @@
+{
+  "phase": 6,
+  "step": 3,
+  "purpose": "compare class weighting policies for CatBoost and LightGBM",
+  "training_protocol": "same chronological train/validation/test splits; early stopping on validation PR-AUC",
+  "threshold_selection": "F1 and F2 thresholds selected on validation only",
+  "test_usage": "descriptive only; not used for selection",
+  "candidate_policies": [
+    {
+      "model": "CatBoost",
+      "class_weight_policy": "none"
+    },
+    {
+      "model": "CatBoost",
+      "class_weight_policy": "Balanced"
+    },
+    {
+      "model": "CatBoost",
+      "class_weight_policy": "SqrtBalanced"
+    },
+    {
+      "model": "LightGBM",
+      "class_weight_policy": "none"
+    },
+    {
+      "model": "LightGBM",
+      "class_weight_policy": "balanced"
+    }
+  ],
+  "decision": "No class-weighting policy dominates across validation and test descriptive metrics; retain incumbent Balanced CatBoost pending model-specific optimisation and temporal validation."
+}

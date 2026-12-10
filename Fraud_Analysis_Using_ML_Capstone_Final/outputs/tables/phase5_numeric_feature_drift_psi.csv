@@ -1,0 +1,5 @@
+feature,psi_train_to_validation,psi_train_to_test
+purchase_value,0.0006742245682217578,8.775629286232741e-05
+account_age_hours,0.3546994009947793,4.371804393179564
+device_prior_transaction_count,0.0,0.0
+ip_prior_transaction_count,0.0,0.0

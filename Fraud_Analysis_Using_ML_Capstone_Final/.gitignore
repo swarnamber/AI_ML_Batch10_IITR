@@ -1,0 +1,33 @@
+# Python / notebook runtime
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+
+# Local environments and secrets
+.venv/
+venv/
+.env/
+.env.*
+.conda/
+conda-meta/
+*.sqlite
+*.db
+
+# Regenerated intermediate datasets
+data/processed/*
+!data/processed/.gitkeep
+
+# Generated comparator models (keep only final registered artifacts and selected research candidates)
+models/*.joblib
+!models/selected_fraud_model.joblib
+!models/backup_fraud_classifier_lightgbm.joblib
+!models/selected_customer_segmentation_model.joblib
+!models/backup_customer_clustering_gmm_diagonal.joblib
+models/experiments/phase6/*.joblib
+!models/experiments/phase6/lightgbm_tuned_candidate_leaves15_lr02.joblib
+!models/experiments/phase6/lightgbm_phase4_original_backup.joblib
+!models/experiments/phase6/histgb_tuned_candidate_leaves15_slow.joblib
+!models/experiments/phase6/xgboost_tuned_candidate_depth6_slow.joblib
+!models/experiments/phase6/catboost_ablation_fixed13.joblib
+!models/experiments/phase6/catboost_platt_calibrator_experimental.joblib

@@ -1,0 +1,3 @@
+identifier,unique_values,values_used_more_than_once,records_with_reused_value,maximum_records_per_value
+device_id,137956,6175,19331,20
+ip_address,143512,760,8360,20

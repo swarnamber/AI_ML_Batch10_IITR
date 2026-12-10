@@ -1,0 +1,66 @@
+{
+  "phase": 5,
+  "model": "catboost",
+  "frozen_threshold_from_phase4": 0.5334158440954837,
+  "model_refit_or_reselected_in_phase5": false,
+  "validation_metrics_at_frozen_threshold": {
+    "threshold": 0.5334158440954837,
+    "records": 22667,
+    "fraud_records": 840,
+    "fraud_prevalence": 0.03705827855472714,
+    "precision": 0.3567251461988304,
+    "recall": 0.2904761904761905,
+    "f1": 0.32020997375328086,
+    "roc_auc": 0.7219212988718647,
+    "pr_auc_average_precision": 0.27781303707683114,
+    "brier_score": 0.11813474129778838,
+    "log_loss": 0.4175739543930289,
+    "true_negative": 21387,
+    "false_positive": 440,
+    "false_negative": 596,
+    "true_positive": 244,
+    "predicted_fraud": 684
+  },
+  "chronological_test_metrics_at_frozen_threshold": {
+    "threshold": 0.5334158440954837,
+    "records": 22667,
+    "fraud_records": 732,
+    "fraud_prevalence": 0.03229364274054793,
+    "precision": 0.22848200312989045,
+    "recall": 0.1994535519125683,
+    "f1": 0.21298322392414296,
+    "roc_auc": 0.6716720788320185,
+    "pr_auc_average_precision": 0.12548577155275167,
+    "brier_score": 0.11929038932566145,
+    "log_loss": 0.420071243826578,
+    "true_negative": 21442,
+    "false_positive": 493,
+    "false_negative": 586,
+    "true_positive": 146,
+    "predicted_fraud": 639
+  },
+  "constant_prevalence_probability_baseline": {
+    "brier_score": 0.03125076337909379,
+    "log_loss": 0.14262685568961908,
+    "interpretation": "reference for probability quality only; not a fraud-ranking model"
+  },
+  "permutation_importance": "computed on validation sample using average precision; not causal attribution",
+  "sensitive_group_audit": "sex excluded from model inputs; group metrics are descriptive diagnostics only; groups under 100 records omitted",
+  "drift_method": "train-referenced population stability index for selected numeric fields; screening only",
+  "cluster_target_usage": "fraud label used only for post-hoc profiling, not for cluster fitting",
+  "cluster_population_reconciliation": {
+    "assignment_rows": 151112,
+    "source_customer_rows": 151112,
+    "unique_assigned_user_ids": 151112,
+    "unmatched_customers": 0,
+    "status": "reconciled"
+  },
+  "deployment_readiness": "not established; model requires business threshold approval, prospective validation, monitoring, privacy/fairness review and operational controls",
+  "limitations": [
+    "Test-period fraud prevalence differs from training and validation periods.",
+    "A single chronological test window does not establish future performance.",
+    "Permutation importance describes predictive reliance, not causation.",
+    "Subgroup results may be unstable where fraud counts are small.",
+    "The selected BIRCH segmentation includes a small minority cluster; profiles are exploratory and require independent stability/business validation."
+  ]
+}
